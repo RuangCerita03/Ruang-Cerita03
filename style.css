@@ -776,8 +776,9 @@ h4 { font-size: 1.25rem; font-weight: 700; }
   .breath-box { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); padding: 28px; }
 }
 
-/* ---------- Ruang cerita (form) ---------- */
+/* ---------- Ruang cerita (form & daftar cerita) ---------- */
 .story-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.story-column { display: grid; gap: 16px; align-content: start; min-width: 0; }
 .story-placeholder {
   border: var(--border);
   background: var(--paper);
@@ -788,6 +789,50 @@ h4 { font-size: 1.25rem; font-weight: 700; }
 }
 .story-placeholder p { margin: 0; color: var(--ink-soft); }
 .placeholder-title { font-family: var(--font-pixel); font-size: .98rem; line-height: 1.6; color: var(--ink) !important; }
+.story-feed { display: grid; gap: 16px; align-content: start; }
+.story-feed[hidden] { display: none; }
+.story-feed-note {
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--sage-tint);
+  border: 3px solid var(--ink);
+  font-size: .98rem;
+  color: var(--ink);
+}
+.story-card {
+  border: var(--border);
+  background: var(--card);
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+}
+.story-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 3px dashed var(--ink);
+}
+.story-card-author {
+  font-weight: 700;
+  color: var(--purple);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.story-card-date {
+  font-size: .92rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+.story-card-body {
+  margin: 0;
+  color: var(--ink);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.story-feed-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .story-form {
   background: var(--card);
   border: var(--border);

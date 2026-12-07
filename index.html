@@ -330,13 +330,17 @@
         </div>
 
         <div class="story-layout">
-          <div class="story-placeholder">
-            <p class="placeholder-title">Cerita akan ditampilkan di sini</p>
-            <p>Cerita yang masuk akan diperiksa dulu. Hanya cerita yang sudah mendapat izin yang akan ditampilkan, tanpa data pribadi.</p>
-            <p>Kamu juga bisa memilih untuk tidak menampilkan nama. Gunakan inisial saja jika itu terasa lebih nyaman.</p>
+          <div class="story-column">
+            <div class="story-placeholder" id="storyPlaceholder">
+              <p class="placeholder-title">Cerita akan ditampilkan di sini</p>
+              <p>Cerita yang masuk akan diperiksa dulu. Hanya cerita yang sudah mendapat izin yang akan ditampilkan, tanpa data pribadi.</p>
+              <p>Kamu juga bisa memilih untuk tidak menampilkan nama. Gunakan inisial saja jika itu terasa lebih nyaman.</p>
+            </div>
+
+            <div class="story-feed" id="storyList" aria-live="polite" hidden></div>
           </div>
 
-          <form class="story-form" id="storyForm" name="cerita" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <form class="story-form" id="storyForm" name="cerita" method="POST" novalidate>
             <div class="pixel-window-bar" aria-hidden="true">
               <span>KIRIM CERITA // AMAN</span>
               <span class="pixel-window-dots"><span></span><span></span></span>
@@ -427,7 +431,7 @@
         </div>
 
         <div>
-          <form class="newsletter-form" id="newsletterForm" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <form class="newsletter-form" id="newsletterForm" name="newsletter" method="POST" novalidate>
             <input type="hidden" name="form-name" value="newsletter">
             <p class="hp-field" aria-hidden="true">
               <label>Jangan diisi: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
@@ -436,7 +440,7 @@
             <input type="email" id="newsletterEmail" name="email" maxlength="120" placeholder="nama@email.com" autocomplete="email" inputmode="email" required>
             <button type="submit" class="btn btn--primary">Kirim</button>
           </form>
-          <p class="form-note">Email dicatat lewat layanan form Netlify. Kami belum mengirim kabar berkala.</p>
+          <p class="form-note">Email dicatat oleh pengelola Ruang Cerita. Kami belum mengirim kabar berkala.</p>
           <p class="form-feedback" id="newsletterFeedback" aria-live="polite"></p>
         </div>
       </div>

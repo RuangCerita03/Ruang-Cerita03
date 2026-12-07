@@ -736,7 +736,14 @@
     });
   });
 
-  // ---------- Form (Netlify Forms) ----------
+  // ---------- Form (Google Sheets via Google Apps Script) ----------
+  // Tempel URL Web App Google Apps Script kamu di sini (lihat google-apps-script/PANDUAN-SETUP.md).
+  const STORY_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyH6pf91HZxep_lxF-vx60fdmsTpFzrGoUE1eqXKUXGsnWpVTHeQtjzkXMXsGxN7OhU/exec';
+
+  function isValidScriptUrl(url) {
+    return typeof url === 'string' && /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(url.trim());
+  }
+
   function setFormFeedback(el, message, type) {
     if (!el) return;
     el.className = 'form-feedback';
@@ -744,12 +751,21 @@
     el.textContent = message;
   }
 
-  async function sendNetlifyForm(form, feedback, successMessage) {
+  async function sendSheetForm(form, feedback, successMessage) {
     if (form.getAttribute('aria-busy') === 'true') return false;
 
     const honeypot = form.querySelector('input[name="bot-field"]');
     if (honeypot && honeypot.value.trim() !== '') {
       form.reset();
+      return false;
+    }
+
+    if (!isValidScriptUrl(STORY_SCRIPT_URL)) {
+      setFormFeedback(
+        feedback,
+        'Form sedang dalam tahap penyambungan. Coba lagi nanti, atau sampaikan langsung lewat Guru BK.',
+        'error'
+      );
       return false;
     }
 
@@ -770,18 +786,41 @@
 
     try {
       const body = new URLSearchParams(new FormData(form));
-      const response = await fetch('/', {
+      const response = await fetch(STORY_SCRIPT_URL.trim(), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: body.toString()
+        redirect: 'follow',
+        credentials: 'omit',
+        body
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+      let payload = null;
+      const rawText = await response.text();
+      try {
+        payload = JSON.parse(rawText);
+      } catch {
+        payload = null;
+      }
+      if (!payload || payload.ok !== true) {
+        console.error('[Ruang Cerita] Respons tidak valid dari Apps Script:', response.status, rawText.slice(0, 300));
+        const serverMessage = payload && typeof payload.error === 'string' && payload.error.trim()
+          ? payload.error.trim()
+          : 'Pengiriman belum tercatat oleh server Google Sheets. Cek pengaturan Deploy Web App (Who has access: Anyone) lalu coba lagi.';
+        setFormFeedback(feedback, serverMessage, 'error');
+        return false;
+      }
+
       form.dataset.lastSent = String(Date.now());
       form.reset();
       setFormFeedback(feedback, successMessage, 'success');
       return true;
-    } catch {
-      setFormFeedback(feedback, 'Form belum bisa terhubung. Coba lagi nanti, atau sampaikan lewat Guru BK.', 'error');
+    } catch (err) {
+      console.error('[Ruang Cerita] Gagal mengirim form:', err);
+      const isLocalFile = window.location.protocol === 'file:';
+      const fallbackMessage = isLocalFile
+        ? 'Browser memblokir pengiriman saat file dibuka langsung lewat file://. Jalankan lewat server lokal (http://localhost) atau coba langsung di domain Vercel.'
+        : 'Form belum bisa terhubung. Coba lagi nanti, atau sampaikan lewat Guru BK.';
+      setFormFeedback(feedback, fallbackMessage, 'error');
       return false;
     } finally {
       form.removeAttribute('aria-busy');
@@ -808,7 +847,7 @@
         return;
       }
 
-      sendNetlifyForm(
+      sendSheetForm(
         newsletterForm,
         newsletterFeedback,
         'Terima kasih, email kamu sudah kami catat. Kabar berkala belum aktif, jadi belum ada email yang dikirim.'
@@ -866,7 +905,7 @@
         return;
       }
 
-      sendNetlifyForm(
+      sendSheetForm(
         storyForm,
         storyFeedback,
         'Terima kasih. Ceritamu sudah terkirim dan akan diperiksa dulu sebelum ditampilkan.'
@@ -875,6 +914,105 @@
       });
     });
   }
+
+  // ---------- Daftar cerita yang sudah disetujui (dari Google Sheets) ----------
+  const storyList = $('#storyList');
+  const storyPlaceholder = $('#storyPlaceholder');
+
+  function createStoryCard(item) {
+    const card = document.createElement('article');
+    card.className = 'story-card';
+
+    const meta = document.createElement('div');
+    meta.className = 'story-card-meta';
+
+    const author = document.createElement('p');
+    author.className = 'story-card-author';
+    author.textContent = item.nama;
+    meta.appendChild(author);
+
+    if (item.tanggal) {
+      const date = document.createElement('p');
+      date.className = 'story-card-date';
+      date.textContent = item.tanggal;
+      meta.appendChild(date);
+    }
+
+    const body = document.createElement('p');
+    body.className = 'story-card-body';
+    body.textContent = item.cerita;
+
+    card.append(meta, body);
+    return card;
+  }
+
+  async function loadApprovedStories() {
+    if (!storyList || !isValidScriptUrl(STORY_SCRIPT_URL)) return;
+
+    try {
+      const response = await fetch(STORY_SCRIPT_URL.trim(), {
+        method: 'GET',
+        redirect: 'follow',
+        credentials: 'omit'
+      });
+      if (!response.ok) return;
+      const data = await response.json();
+      if (!data || !data.ok || !Array.isArray(data.stories)) return;
+
+      const validStories = data.stories
+        .filter((item) => item && typeof item.nama === 'string' && typeof item.cerita === 'string')
+        .map((item) => ({
+          nama: item.nama.trim().slice(0, 60),
+          cerita: item.cerita.trim().slice(0, 2000),
+          tanggal: typeof item.tanggal === 'string' ? item.tanggal.trim().slice(0, 40) : ''
+        }))
+        .filter((item) => item.nama && item.cerita);
+
+      if (!validStories.length) return;
+
+      const INITIAL_VISIBLE = 3;
+      let expanded = false;
+
+      const renderFeed = () => {
+        storyList.replaceChildren();
+
+        const note = document.createElement('p');
+        note.className = 'story-feed-note';
+        note.textContent = 'Cerita berikut sudah diperiksa dan ditampilkan atas izin pengirim tanpa data pribadi.';
+        storyList.appendChild(note);
+
+        const visible = expanded ? validStories : validStories.slice(0, INITIAL_VISIBLE);
+        visible.forEach((item) => storyList.appendChild(createStoryCard(item)));
+
+        if (validStories.length > INITIAL_VISIBLE) {
+          const actions = document.createElement('div');
+          actions.className = 'story-feed-actions';
+
+          const toggleBtn = document.createElement('button');
+          toggleBtn.type = 'button';
+          toggleBtn.className = 'btn btn--ghost btn--sm';
+          toggleBtn.textContent = expanded
+            ? 'Tampilkan lebih sedikit'
+            : `Lihat ${validStories.length - INITIAL_VISIBLE} cerita lainnya`;
+          toggleBtn.addEventListener('click', () => {
+            expanded = !expanded;
+            renderFeed();
+          });
+
+          actions.appendChild(toggleBtn);
+          storyList.appendChild(actions);
+        }
+      };
+
+      renderFeed();
+      if (storyPlaceholder) storyPlaceholder.hidden = true;
+      storyList.hidden = false;
+    } catch {
+      // Jika gagal memuat, biarkan kotak placeholder tetap tampil dengan tenang.
+    }
+  }
+
+  loadApprovedStories();
 
   // ---------- Muncul saat di-scroll ----------
   const reveals = $$('.reveal');
