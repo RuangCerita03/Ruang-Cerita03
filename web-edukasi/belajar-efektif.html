@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Belajar efektif bukan tentang belajar paling lama, tetapi tentang menemukan cara yang sesuai agar materi lebih mudah dipahami.">
+  <meta name="theme-color" content="#f3eee1">
+  <title>Belajar Efektif | Ruang Cerita</title>
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../animasi.js" defer></script>
+  <script src="../motion.js" defer></script>
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand" aria-label="Ruang Cerita, kembali ke beranda">
+        <svg class="brand-mark" viewBox="0 0 8 6" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M1 0h2v1h-2zM5 0h2v1h-2zM0 1h8v2h-8zM1 3h6v1h-6zM2 4h4v1h-4zM3 5h2v1h-2z"/></svg>
+        <span class="brand-text">
+          <span class="brand-name">Ruang Cerita</span>
+          <span class="brand-tagline">Your Safe Space to Grow</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchOpen" type="button" aria-label="Buka pencarian materi" aria-controls="searchOverlay">
+          <svg viewBox="0 0 16 16" width="20" height="20" shape-rendering="crispEdges" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="8" height="8"/><path d="M10 10l4 4"/></svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Buka menu navigasi">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <nav class="site-nav" id="siteNav" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="../index.html#beranda">Beranda</a></li>
+          <li><a href="../index.html#edukasi" aria-current="page">Topik</a></li>
+          <li><a href="../kuis.html">Kuis</a></li>
+          <li><a href="../tentang.html">Tentang</a></li>
+          <li><a href="../tentang-kami.html">Tentang Kami</a></li>
+          <li><a href="../bantuan.html">Bantuan</a></li>
+          <li><a href="../index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+      <div class="search-panel-head">
+        <h2 id="searchTitle">Cari materi</h2>
+        <button class="icon-btn" id="searchClose" type="button" aria-label="Tutup pencarian">
+          <svg viewBox="0 0 16 16" width="20" height="20" shape-rendering="crispEdges" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+        </button>
+      </div>
+      <form class="search-form" id="searchForm" role="search">
+        <label class="sr-only" for="searchInput">Kata kunci materi</label>
+        <input type="search" id="searchInput" placeholder="Contoh: stres, jurusan, atau pertemanan" autocomplete="off">
+        <button type="submit" class="btn btn--primary">Cari</button>
+      </form>
+      <div class="search-chips" aria-label="Kata kunci cepat">
+        <span class="search-chips-label">Cepat:</span>
+        <button type="button" class="search-chip" data-query="stres">stres</button>
+        <button type="button" class="search-chip" data-query="jurusan">jurusan</button>
+        <button type="button" class="search-chip" data-query="fokus">fokus</button>
+        <button type="button" class="search-chip" data-query="teman">teman</button>
+        <button type="button" class="search-chip" data-query="waktu">waktu</button>
+      </div>
+      <div class="search-results" id="searchResults" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="read-progress" aria-hidden="true"><div class="read-progress-bar" id="readProgressBar"></div></div>
+
+  <main id="konten" class="page-main">
+    <div class="container">
+      <nav aria-label="Jejak halaman">
+        <ol class="breadcrumb">
+          <li><a href="../index.html">Beranda</a></li>
+          <li><a href="../index.html#edukasi">Topik</a></li>
+          <li><span aria-current="page">Belajar Efektif</span></li>
+        </ol>
+      </nav>
+
+      <header class="materi-header">
+        <p class="eyebrow">Topik 04</p>
+        <h1>Belajar Efektif</h1>
+        <p class="lead">Belajar efektif bukan tentang belajar paling lama, tetapi tentang menemukan cara yang sesuai agar materi lebih mudah dipahami.</p>
+      </header>
+
+      <div class="materi-layout">
+        <div class="materi-content">
+          <section class="materi-block" aria-labelledby="cara-belajar">
+            <p class="eyebrow">Materi utama</p>
+            <h2 id="cara-belajar">Menemukan cara belajar yang cocok</h2>
+            <p>Setiap orang bisa memiliki cara belajar yang berbeda. Ada yang lebih mudah memahami lewat gambar, ada yang lewat penjelasan lisan, dan ada yang lewat praktik langsung. Mengenali cara belajar bukan untuk memberi label tetap, tetapi untuk membantu kamu mencoba strategi yang lebih sesuai.</p>
+
+            <h3>Gaya belajar yang sering dikenal (VAK)</h3>
+            <div class="concept-grid concept-grid--3">
+              <div class="concept-card"><p class="concept-label">Visual</p><h4>Lewat melihat</h4><p>Lebih terbantu dengan gambar, warna, diagram, peta konsep, atau catatan yang rapi.</p></div>
+              <div class="concept-card"><p class="concept-label">Auditori</p><h4>Lewat mendengar</h4><p>Lebih mudah memahami lewat diskusi, penjelasan lisan, atau membaca dengan suara pelan.</p></div>
+              <div class="concept-card"><p class="concept-label">Kinestetik</p><h4>Lewat melakukan</h4><p>Lebih mudah paham saat praktik, menulis ulang, membuat contoh, atau bergerak saat belajar.</p></div>
+            </div>
+
+            <h3>Strategi belajar yang bisa dicoba</h3>
+            <ul>
+              <li><strong>Belajar bertahap:</strong> Belajar 25 menit lalu istirahat 5 menit bisa membantu menjaga fokus.</li>
+              <li><strong>Active recall:</strong> Setelah membaca, tutup catatan lalu coba jelaskan kembali dengan kata-katamu sendiri.</li>
+              <li><strong>Jangan hanya membaca ulang:</strong> Coba buat pertanyaan, ringkasan, atau contoh soal dari materi yang kamu pelajari.</li>
+              <li><strong>Atur lingkungan:</strong> Kurangi gangguan yang bisa kamu kendalikan, seperti notifikasi ponsel.</li>
+            </ul>
+
+            <div class="info-card">
+              <h3>Tentang sistem kebut semalam</h3>
+              <p>Belajar mendadak semalaman bisa membuat tubuh lelah dan materi sulit melekat. Jika memungkinkan, belajar sedikit demi sedikit secara rutin biasanya lebih membantu daripada menumpuk semuanya di akhir.</p>
+            </div>
+          </section>
+
+          <section class="materi-block" aria-labelledby="bacaan-judul">
+            <p class="eyebrow">Bacaan pendukung</p>
+            <h2 id="bacaan-judul">Kebiasaan belajar yang bisa dibangun</h2>
+            <div class="article-list">
+              <article class="article-item" id="artikel-target">
+                <div class="meta-row"><span class="tag">Fokus</span><span>Kebiasaan</span></div>
+                <h3>Target belajar yang kecil dan jelas</h3>
+                <p>Daripada &quot;belajar semua bab&quot;, coba targetkan &quot;memahami satu subbab dan membuat 3 pertanyaan&quot;.</p>
+              </article>
+              <article class="article-item" id="artikel-catatan">
+                <div class="meta-row"><span class="tag">Catatan</span><span>Strategi</span></div>
+                <h3>Catatan yang baik tidak harus indah</h3>
+                <p>Yang penting catatan mudah dipahami saat dibaca kembali. Gunakan kata kunci, diagram, atau warna seperlunya.</p>
+              </article>
+              <article class="article-item" id="artikel-istirahat-belajar">
+                <div class="meta-row"><span class="tag">Istirahat</span><span>Keseimbangan</span></div>
+                <h3>Istirahat adalah bagian dari belajar</h3>
+                <p>Otak juga perlu jeda untuk memproses informasi. Belajar terus-menerus tanpa istirahat bisa menurunkan fokus.</p>
+              </article>
+            </div>
+          </section>
+          <div class="read-done-box">
+            <p id="readDoneStatus">Sudah selesai membaca topik ini?</p>
+            <button type="button" class="btn btn--sm read-done-btn" id="readDoneBtn" data-topic="belajar" aria-pressed="false">Tandai sudah dibaca</button>
+          </div>
+        </div>
+
+        <aside class="materi-sidebar" aria-label="Navigasi topik">
+          <div class="sidebar-box">
+            <h2>Topik lainnya</h2>
+            <ul class="sidebar-links">
+              <li><a href="kesehatan-mental.html">Kesehatan Mental</a></li>
+              <li><a href="pengembangan-diri.html">Pengembangan Diri</a></li>
+              <li><a href="karier.html">Karier dan Jurusan</a></li>
+              <li><a href="belajar-efektif.html" aria-current="page">Belajar Efektif</a></li>
+              <li><a href="pertemanan.html">Pertemanan</a></li>
+              <li><a href="waktu.html">Atur Waktu</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box sidebar-box--soft">
+            <h2>Coba mulai dari satu hal</h2>
+            <p>Pilih satu strategi belajar untuk dicoba minggu ini. Tidak perlu mengubah semuanya sekaligus.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+  </main>
+
+  <section class="support-banner" aria-label="Dukungan darurat">
+    <div class="support-banner-inner">
+      <div class="support-banner-icon" aria-hidden="true">!</div>
+      <p><strong>Butuh bantuan segera?</strong> Jika kamu atau temanmu merasa tidak aman, segera hubungi orang dewasa yang kamu percaya, Guru BK, atau layanan darurat setempat. Di Indonesia, hubungi <a class="tel-link" href="tel:119"><strong>119</strong></a> untuk bantuan gawat darurat.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <a href="../index.html" class="brand" aria-label="Ruang Cerita, kembali ke beranda">
+          <svg class="brand-mark" viewBox="0 0 8 6" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M1 0h2v1h-2zM5 0h2v1h-2zM0 1h8v2h-8zM1 3h6v1h-6zM2 4h4v1h-4zM3 5h2v1h-2z"/></svg>
+          <span class="brand-text"><span class="brand-name">Ruang Cerita</span></span>
+        </a>
+        <p>Ruang aman untuk belajar, memahami diri, dan bertumbuh bersama.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Tautan situs">
+        <h2>Jelajahi</h2>
+        <ul>
+          <li><a href="../index.html#edukasi">Topik edukasi</a></li>
+          <li><a href="../index.html#materi">Materi pilihan</a></li>
+          <li><a href="../index.html#cerita">Ruang cerita</a></li>
+          <li><a href="../kuis.html">Kuis refleksi</a></li>
+          <li><a href="../tentang.html">Tentang</a></li>
+          <li><a href="../tentang-kami.html">Tentang Kami</a></li>
+          <li><a href="../bantuan.html">Bantuan</a></li>
+          <li><a href="../privasi.html">Kebijakan privasi</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Daftar topik">
+        <h2>Topik</h2>
+        <ul>
+          <li><a href="../web-edukasi/kesehatan-mental.html">Kesehatan Mental</a></li>
+          <li><a href="../web-edukasi/pengembangan-diri.html">Pengembangan Diri</a></li>
+          <li><a href="../web-edukasi/karier.html">Karier dan Jurusan</a></li>
+          <li><a href="../web-edukasi/belajar-efektif.html">Belajar Efektif</a></li>
+          <li><a href="../web-edukasi/pertemanan.html">Pertemanan</a></li>
+          <li><a href="../web-edukasi/waktu.html">Atur Waktu</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> Ruang Cerita. Dibuat untuk edukasi Bimbingan Konseling.</p>
+      <p>Materi di situs ini tidak menggantikan bantuan profesional.</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Kembali ke atas">
+    <svg viewBox="0 0 8 6" width="16" height="12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M3 0h2v1h1v1h1v1h1v1H6v2H2V4H0V3h1V2h1V1h1z"/></svg>
+  </button>
+</body>
+</html>
